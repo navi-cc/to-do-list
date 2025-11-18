@@ -1,0 +1,43 @@
+#information-task-modal {
+    font-family: var(--primary-font-family);
+}
+
+.information-task-container {
+    padding: 20px;
+}
+
+#task-title > input{
+    font-size: .9rem;
+    font-weight: bold;
+    
+    border: none;
+    outline: none;
+    background-color: inherit;
+    
+    cursor: text;
+}
+
+#task-description > p {
+    word-wrap: break-word;
+}
+
+#task-description {
+    font-size: .6rem;
+
+    margin-top: 10px;
+}
+
+#task-sub-details {
+    display: flex;
+    margin-top: 10px;
+
+}
+
+#task-sub-details > span {
+    margin-left: unset;
+}
+
+
+#task-sub-details > span:nth-of-type(2) {
+    margin-left: 10px;
+}

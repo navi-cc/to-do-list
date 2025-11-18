@@ -3,6 +3,8 @@ import dateFormatter from "./dateFormatter.js";
 import ModalController from "./modalController.js";
 import TaskProjectHolder from "./taskProjectHolder.js";
 import Render from "./render.js";
+import Logger from "./logger.js";
+import { isValid } from "date-fns";
 
 export default class TaskFormController {
 
@@ -31,6 +33,8 @@ export default class TaskFormController {
     static resetForm() {
         TaskFormController.#taskForm.reset()
         TaskFormController.#taskFormField.description.textContent = ''
+        TaskFormController.#taskFormField.dueDate.textContent = ''
+        TaskFormController.#taskFormField.priority.textContent = ''
         TaskFormController.#taskFormField.dueDate.classList.add('hidden')
         TaskFormController.#taskFormField.priority.classList.add('hidden')
     }
@@ -81,6 +85,11 @@ export default class TaskFormController {
     }
 
     static #displaySelectedDueDate() {
+
+        if (!TaskFormController.#taskDatePicker.dateSelected) {
+            return
+        }
+
         TaskFormController.#selectedDueDate.textContent = dateFormatter(TaskFormController.#taskDatePicker.dateSelected)
         TaskFormController.#selectedDueDate.classList.remove('hidden')
     }
@@ -89,20 +98,40 @@ export default class TaskFormController {
         TaskFormController.#taskPriorityPicker.children[1].classList.add('hidden')
     }
 
+    static isValid() {
+        return TaskFormController.#taskFormField.description.textContent.length > 0 && 
+        TaskFormController.#taskFormField.dueDate.textContent.length > 0 &&
+        TaskFormController.#taskFormField.priority.textContent.length > 0
+    }
+
     static setTaskFormSubmitEvent() {
         TaskFormController.#taskForm.onsubmit = function (e) {
+
+            e.preventDefault()
+            if (!TaskFormController.isValid()) {        
+                alert('Please fill in all field/s')
+                return
+            }
+           
             let formState = e.target.dataset.state
             let task = TaskFormController.getFormValues()
+            let projectIndex = document.querySelector('.project-list > .project-nav.active') || 0
+
+         
+            if (projectIndex) {
+                projectIndex = parseInt(projectIndex.dataset.projectIndex)
+            }
             
             if (formState === 'add') {
-                TaskProjectHolder.addNewTaskToProject(task)
+                TaskProjectHolder.addNewTaskToProject(task, projectIndex)
             } else {
                 TaskProjectHolder.saveTaskEdit(task, e.target.dataset.taskIndex, e.target.dataset.projectOrigin)
             }
-            
-            Render.renderDefaultProject()            
+    
+            Render.render(projectIndex)         
             ModalController.makeModalInactive()
-            e.preventDefault()
+            TaskFormController.resetForm()
+    
         }
     }
 

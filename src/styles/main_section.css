@@ -17,6 +17,12 @@
     box-shadow: -6px 7px 0px 0px rgba(0, 0, 0, 0.75);
 }
 
+.task.completed {
+    opacity: 0.8;
+}
+
+
+
 .task-title {
     font-size: 1.3rem;
     font-weight: 100;
@@ -24,7 +30,11 @@
 
     color: #EEEEEE;
 }
+.task.completed .task-title {
+    text-decoration: line-through;
 
+    transition: .2s;
+}
 .task-buttons {
     margin-left: auto;
 }
@@ -92,4 +102,24 @@
 
 .task-button:hover {
     background-color: #c8c8c86e;
+}
+
+.masdone-btn {
+    background-color: #d9ded9;
+    color: #222831;
+
+    text-transform: capitalize;
+
+    font-size: .8rem;
+    font-weight: 800;
+    border-radius: 20px;
+
+    padding: 5px 20px;
+
+    margin-left: 10px;
+}
+
+.task.completed .masdone-btn {
+    background-color: green;
+    color: #EEEEEE;
 }

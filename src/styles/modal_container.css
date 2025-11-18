@@ -1,0 +1,14 @@
+.modal-container {
+    position: fixed;
+    width: 100%;
+    height: inherit;
+
+    visibility: hidden;
+}
+
+.modal-container.active {
+    background-color: #0000004d;
+    visibility: initial;
+
+    animation: ease-in;
+}

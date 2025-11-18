@@ -1,0 +1,67 @@
+#delete-task-modal {
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    padding: 20px;
+}
+
+.task-delete-info {
+    display: flex;
+    flex-direction: column;
+    row-gap: 10px;
+}
+
+.delete-title {
+    font-size: .9rem;
+    font-family: 'Poppins Bold', sans-serif;
+}
+
+.delete-description {
+    font-size: .7rem;
+    color: rgb(98, 98, 98);
+}
+
+.task-delete-buttons {
+    display: flex;
+    column-gap: 15px;
+    align-self: flex-end;
+
+    margin-top: 20px;
+
+    font-family: 'Poppins Bold', sans-serif;
+}
+
+.task-delete-buttons > button {
+    border-radius: 5px;
+    padding: 6px 20px;
+
+    font-size: .8rem;
+    transition: .2s;
+}
+
+#delete-confirm {
+    background-color: #eb0b0b;
+    color: #fffbfb;
+    letter-spacing: 1px;
+
+    border: solid 1px #eb0b0b;
+}
+
+
+#delete-confirm:hover {
+    color: #eb0b0b;
+    background-color: #fffbfb;
+}
+
+#delete-confirm:active {
+    color: #fffbfb;
+    background-color: #eb0b0b;
+}
+
+#delete-cancel {
+    padding: 6px 10px;
+}
+
+#delete-cancel:hover {
+    background-color: #16151556;
+}

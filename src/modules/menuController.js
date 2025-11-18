@@ -1,40 +1,35 @@
+import Logger from "./logger.js"
 import Render from "./render.js"
 
 
 export default function controlMenu() {
 
-    const menuButtonsContainer = document.querySelector('.primary-navigation-buttons')
+    const sideBarButtons = document.querySelector('.menu > nav')
+    const sideBarBtnClass = document.getElementsByClassName('sidebar-buttons')
     const homeMenu = document.querySelector('.home-btn')
     
-    menuButtonsContainer.onmousedown = function (e) {
+    sideBarButtons.onmousedown = function (e) {
         
-        if (e.target.nodeName.toLowerCase() === 'button') {
-            handleActiveMenu(e.target)            
+        if (e.target.classList.contains('sidebar-buttons')) {
+            handleActiveMenu(e.target, e.target.dataset.projectIndex)
         }
         
     }
 
 
-    const handleActiveMenu = (activeButton) => {   
-        for (let i = 0; i < menuButtonsContainer.children.length; i++) {
-            menuButtonsContainer.children[i].classList.remove('active')
+    const handleActiveMenu = (activeButton, projectIndex) => {   
+        for (let i = 0; i < sideBarBtnClass.length; i++) {
+            sideBarBtnClass[i].classList.remove('active')
         }
 
         makeButtonActive(activeButton)
-
-        for (let i = 0; i < menuButtonsContainer.children.length; i++) {
-
-            if (menuButtonsContainer.children[i].classList.contains('active')) {
-                Render.renderActiveMenu[i].call()
-                break
-            }
-       
-        }
+        Render.render(projectIndex)
     }
 
     const loadDefault = () => {
         makeButtonActive(homeMenu)
-        Render.renderDefaultProject()
+        Render.render()
+        Render.renderProjectList()
     }
 
     const makeButtonActive = (activeButton) => {

@@ -4,18 +4,21 @@ export default class Task {
     #description
     #dueDate
     #priority
+    #isCompleted
 
     constructor
     (   title, 
         description, 
         dueDate, 
-        priority
+        priority,
+        isCompleted,
     ) 
       {
         this.#title = title
         this.#description = description
         this.#dueDate = dueDate
         this.#priority = priority
+        this.#isCompleted = isCompleted
       }
 
 
@@ -35,12 +38,17 @@ export default class Task {
         this.#priority = newPriority
     }
 
+    editStatus(newStatus) {
+        this.#isCompleted = newStatus
+    }
+
     getTaskDetails() {
         return {
             title: this.#title,
             description: this.#description,
             dueDate: this.#dueDate,
-            priority: this.#priority
+            priority: this.#priority,
+            isCompleted: this.#isCompleted
         }
     }
 }

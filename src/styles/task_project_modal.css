@@ -1,0 +1,31 @@
+#project-task-modal {
+    display: flex;
+    flex-direction: column;
+
+    padding: 45px 20px 20px 20px
+    
+}
+
+#project-task-modal > .close-button {
+    position: absolute;
+    right: 9px;
+    top: 10px;
+}
+
+input#project-name {
+    font-size: .9rem;
+    outline: none;
+    border: none;
+    background-color: #dfdcdc;
+
+
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+#confirm-add-project {
+    margin-top: 20px;
+    width: max-content;
+    align-self: flex-end;
+}
+

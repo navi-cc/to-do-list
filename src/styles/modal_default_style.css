@@ -1,0 +1,23 @@
+.modal-default {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(1);
+    border-radius: 20px;
+    border: none;
+    padding: 12px 10px 12px 10px;
+
+    width: 25%;
+
+    background-color: #fffbfb;
+
+    transition: .3s;
+}
+
+.modal-default.hidden {
+    transform: translate(-50%, -10%) scale(0);
+}
+
+.close-button {
+    float: right;
+}
